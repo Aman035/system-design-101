@@ -50,19 +50,31 @@ function getGuides(): Guide[] {
     .sort((a, b) => new Date(a.createdAt).getTime() - new Date(b.createdAt).getTime())
 }
 
-function generateMarkdownList() {
+// Collect URLs of guides already ticked off in the README so regenerating keeps progress
+function getCheckedUrls(readmeContent: string): Set<string> {
+  const checked = new Set<string>()
+  const checkedRegex = /^\s*[-*] \[[xX]\] \[[^\]]*\]\(([^)]+)\)/gm
+  let match: RegExpExecArray | null
+  while ((match = checkedRegex.exec(readmeContent)) !== null) {
+    checked.add(match[1])
+  }
+  return checked
+}
+
+function generateMarkdownList(checkedUrls: Set<string>) {
   const categories = getCategories()
   const guides = getGuides()
   
   let markdown = ''
   
   categories.forEach(category => {
-    markdown += `* [${category.title}](https://bytebytego.com/guides/${category.id})\n`
-    
     const categoryGuides = guides.filter(guide => guide.categories.includes(category.id))
+    markdown += `\n### [${category.title}](https://bytebytego.com/guides/${category.id}) (${categoryGuides.length})\n\n`
     if (categoryGuides.length > 0) {
       categoryGuides.forEach(guide => {
-        markdown += `  * [${guide.title}](https://bytebytego.com/guides/${guide.id})\n`
+        const url = `https://bytebytego.com/guides/${guide.id}`
+        const box = checkedUrls.has(url) ? 'x' : ' '
+        markdown += `- [${box}] [${guide.title}](${url})\n`
       })
     }
   })
@@ -73,7 +85,7 @@ function generateMarkdownList() {
 function updateReadmeToc() {
   const readmeContent = fs.readFileSync(README_PATH, 'utf8')
   const tocRegex = /<!-- TOC -->\n([\s\S]*?)\n<!-- \/TOC -->/
-  const newToc = `<!-- TOC -->\n\n${generateMarkdownList()}\n\n<!-- /TOC -->`
+  const newToc = `<!-- TOC -->\n${generateMarkdownList(getCheckedUrls(readmeContent))}\n\n<!-- /TOC -->`
   const updatedContent = readmeContent.replace(tocRegex, newToc)
   fs.writeFileSync(README_PATH, updatedContent)
   console.log('TOC updated successfully!')
