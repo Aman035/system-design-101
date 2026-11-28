@@ -177,11 +177,11 @@ Whether you're preparing for a System Design Interview or you simply want to und
 
 ### [Technical Interviews](https://bytebytego.com/guides/technical-interviews) (5)
 
-- [ ] [How do SQL Joins Work?](https://bytebytego.com/guides/how-do-sql-joins-work)
-- [ ] [What Happens When You Type google.com Into a Browser?](https://bytebytego.com/guides/what-happens-when-you-type-google)
-- [ ] [What Happens When You Type a URL Into Your Browser?](https://bytebytego.com/guides/what-happens-when-you-type-a-url-into-your-browser)
-- [ ] [How to Ace System Design Interviews](https://bytebytego.com/guides/how-to-ace-system-design-interviews-like-a-boss)
-- [ ] [Recommended Materials for Technical Interviews](https://bytebytego.com/guides/my-recommended-materials-for-cracking-your-next-technical-interview)
+- [x] [How do SQL Joins Work?](https://bytebytego.com/guides/how-do-sql-joins-work)
+- [x] [What Happens When You Type google.com Into a Browser?](https://bytebytego.com/guides/what-happens-when-you-type-google)
+- [x] [What Happens When You Type a URL Into Your Browser?](https://bytebytego.com/guides/what-happens-when-you-type-a-url-into-your-browser)
+- [x] [How to Ace System Design Interviews](https://bytebytego.com/guides/how-to-ace-system-design-interviews-like-a-boss)
+- [x] [Recommended Materials for Technical Interviews](https://bytebytego.com/guides/my-recommended-materials-for-cracking-your-next-technical-interview)
 
 ### [Caching & Performance](https://bytebytego.com/guides/caching-performance) (29)
 
